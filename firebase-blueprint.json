@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal finance preferences and notification reminder settings for the user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "MXN", "EUR", "COP", "ARS", "PEN", "CLP"],
+          "maxLength": 5
+        },
+        "monthlyGoal": {
+          "type": "number"
+        },
+        "reminderEnabled": {
+          "type": "boolean"
+        },
+        "reminderTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "currency", "monthlyGoal", "reminderEnabled", "reminderTime", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A personal income or expense entry logged manually, via quick bar, or via notification quick-reply.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "maxLength": 10
+        },
+        "category": {
+          "type": "string",
+          "enum": ["food", "transport", "housing", "leisure", "health", "shopping", "salary", "freelance", "other"],
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "quick_bar", "notification"],
+          "maxLength": 20
+        },
+        "occurredAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "amount", "type", "category", "note", "source", "occurredAt", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly spending limit for a specific expense category.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["food", "transport", "housing", "leisure", "health", "shopping", "other"],
+          "maxLength": 20
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "limitAmount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["category", "ownerId", "limitAmount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user finance preferences and reminder configuration."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User-owned personal finance transactions subcollection."
+    },
+    "/users/{userId}/budgets/{categoryId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User-owned monthly category spending limits."
+    }
+  }
+}

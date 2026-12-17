@@ -1,0 +1,6 @@
+{
+  "name": "Bóveda Finanzas",
+  "description": "App personal de finanzas con registro rápido desde notificaciones, presupuestos y sincronización en la nube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
